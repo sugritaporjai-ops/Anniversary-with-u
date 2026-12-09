@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ของขวัญวันครบรอบของเรา ♡</title>
+<style>
+:root{--pink:#ffd8e7;--pink2:#fff0f6;--hot:#f28ab5;--ink:#86536a;--white:#fffafd}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 15%,#fff 0 3px,transparent 4px),linear-gradient(135deg,#fff5f9,#ffe1ed 55%,#fff0f6);background-size:34px 34px,auto}
+main{width:min(92vw,680px);margin:0 auto;padding:28px 0 50px}.page{display:none;min-height:75vh;align-items:center;justify-content:center;flex-direction:column;text-align:center}.page.active{display:flex}
+.card{width:100%;background:#ffffffd9;border:2px solid #fff;border-radius:28px;padding:28px 22px;box-shadow:0 14px 40px #d982a52b}
+h1{font-size:clamp(1.6rem,5vw,2.4rem);margin:0 0 12px;color:#df78a2}p{line-height:1.9}.small{font-size:.92rem;color:#ad7890}
+button,.btn{border:0;border-radius:999px;background:var(--hot);color:white;padding:12px 22px;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 6px 15px #ed9cbd55;margin:7px}
+button.secondary{background:#ffe5ef;color:#b95e84}.dots{letter-spacing:8px;color:#e9a0bd;font-size:1.3rem}
+input{width:min(100%,280px);padding:15px;border:2px solid #f6b8d0;border-radius:16px;text-align:center;font-size:1.25rem;letter-spacing:5px;color:#9d5c79;background:#fffafd}
+#error{min-height:24px;color:#d45b87}
+.envelope{position:relative;width:230px;height:150px;margin:25px auto 12px;background:#f6a9c8;border-radius:10px;cursor:pointer;box-shadow:0 12px 24px #d77b9a55;display:grid;place-items:center;overflow:hidden}
+.envelope:before{content:"";position:absolute;inset:0;background:#f9c3d8;clip-path:polygon(0 0,50% 58%,100% 0);z-index:2;transition:transform .5s;transform-origin:top}
+.envelope:after{content:"";position:absolute;inset:0;background:#ee91b5;clip-path:polygon(0 100%,50% 48%,100% 100%)}
+.envelope span{z-index:3;font-size:2.5rem}.envelope.open:before{transform:rotateX(180deg)}
+.letter{display:none;background:#fffdf8;border:1px solid #f7d6df;border-radius:18px;padding:20px;text-align:left;line-height:2;white-space:pre-wrap;box-shadow:0 5px 18px #c57a9820}
+.letter.show{display:block}.counter{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0}.unit{background:#fff0f6;border-radius:18px;padding:15px;min-width:88px}.unit b{display:block;font-size:1.8rem;color:#df78a2}
+.question{font-size:1.1rem;font-weight:700;margin:22px 0 10px}.answers{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.answers button{background:#ffe5ef;color:#a9577b}.answers button.correct{background:#ee8fb4;color:white}.answers button.wrong{background:#aaa;color:white}.feedback{min-height:28px}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}.heart{position:absolute;bottom:-40px;animation:float 3.8s linear forwards;font-size:28px}
+@keyframes float{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+nav{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 0 20px}nav button{font-size:.82rem;padding:8px 12px;margin:2px}
+iframe{width:min(100%,420px);height:236px;border:0;border-radius:18px;margin:12px auto}
+@media(max-width:420px){.card{padding:24px 16px}.unit{min-width:72px;padding:12px 9px}.unit b{font-size:1.45rem}}
+</style>
+</head>
+<body><div id="hearts"></div><main>
+<nav id="nav" style="display:none">
+<button class="secondary" onclick="go(1)">จดหมาย</button><button class="secondary" onclick="go(2)">เวลาของเรา</button><button class="secondary" onclick="go(3)">เกมถามใจ</button><button class="secondary" onclick="go(4)">รับความรัก</button><button class="secondary" onclick="go(5)">เพลงของเรา</button>
+</nav>
+<section class="page active" id="p0"><div class="card">
+<div class="dots">♡ · ♡ · ♡</div><h1>พื้นที่ลับของเราสองคน</h1><p>ใส่รหัสเพื่อเปิดของขวัญนะคะ 💗</p>
+<input id="pin" inputmode="numeric" maxlength="6" placeholder="••••••" aria-label="รหัสผ่าน">
+<p id="error"></p><button onclick="unlock()">เปิดของขวัญ ♡</button><p class="small">คำใบ้: วันที่พิเศษของเรา</p>
+</div></section>
+<section class="page" id="p1"><div class="card"><div class="dots">♡ · ♡ · ♡</div><h1>มีจดหมายถึงคุณแฟน 💌</h1><p>แตะซองจดหมายหนึ่งครั้งเพื่อเปิดนะคะ</p>
+<div class="envelope" id="env" onclick="openLetter()"><span>💌</span></div>
+<div class="letter" id="letter">ก๊อกๆๆ ✊🏻🚪สวัสดีค่ะคุณเเฟนเป็นไงหล่าน่ารักอะเป่าาาม่ายยู้ว่าชอบมั้ยแต่่ตั้งใจทำฝุดๆ 1ปีฉี่เดือนกับที่รักค้าบนานฝุดๆๆๆดีใจที่ยังมีที่รักอยู่กับหนูในทุ้กๆเดือนจาตั้งใจหาอารายใหม่ๆมาทำให้ทุ้กเดือนเย้ยน้า รักม้ากกกมากทุ้กวันเยยน้าจะบอกให้ จุ้บๆนะคะ</div>
+<button onclick="go(2)">หน้าต่อไป ♡</button></div></section>
+<section class="page" id="p2"><div class="card"><h1>เวลาของเราสองคน ⏳</h1><p>ตั้งแต่วันที่ 10 สิงหาคม 2025</p><div class="counter" id="counter"></div><p class="small">ครบ 1 ปีในวันที่ 10 สิงหาคม 2026 และทุกวันหลังจากนั้นก็ยังเป็นวันของเรา ♡</p><button onclick="go(3)">ไปเล่นเกมกัน</button></div></section>
+<section class="page" id="p3"><div class="card"><h1>เกมคำถามเกี่ยวกับเรา 💗</h1><p class="small">ตอบให้ถูกทุกข้อเลยน้า</p>
+<div class="question">1. วันครบรอบเราวันไหน?</div><div class="answers"><button onclick="answer(this,false)">10/08/2026</button><button onclick="answer(this,true)">10/08/2025</button><button onclick="answer(this,false)">08/10/2025</button></div><div class="feedback"></div>
+<div class="question">2. ใครขี้งอนกว่ากัน?</div><div class="answers"><button onclick="answer(this,true)">หนู</button><button onclick="answer(this,false)">ที่รัก</button><button onclick="answer(this,false)">ทั้งคู่</button></div><div class="feedback"></div>
+<div class="question">3. หนูชอบกินอะไร?</div><div class="answers"><button onclick="answer(this,false)">ก๋วยเตี๋ยว</button><button onclick="answer(this,false)">ข้าวผัด</button><button onclick="answer(this,true)">ส้มตำ</button></div><div class="feedback"></div>
+<button onclick="go(4)">รับรางวัลของคนเก่ง ♡</button></div></section>
+<section class="page" id="p4"><div class="card"><div class="dots">♡ ♡ ♡ ♡ ♡</div><h1>กดรับความรักจากหนูได้เลย!</h1><p>ส่งความรักให้คุณแฟนแบบไม่อั้น 💞</p><button onclick="shower()">รับความรัก 💗</button><p id="loveText">รักที่รักที่สุดเลยยย</p><button class="secondary" onclick="go(5)">ฟังเพลงของเรา 🎵</button></div></section>
+<section class="page" id="p5"><div class="card"><h1>เพลงของเรา 🎶</h1><p>เปิดฟังเพลงนี้ แล้วคิดถึงหนูด้วยนะคะ</p>
+<iframe src="https://www.youtube-nocookie.com/embed/OUgZqVunYNw" title="เพลงของเรา" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<p class="small">ถ้าเพลงไม่เล่น กดเปิดใน YouTube ได้เลย</p><a href="https://youtu.be/OUgZqVunYNw?si=haMQ9aFwJq_OdB4K" target="_blank" rel="noopener"><button>เปิดเพลงใน YouTube ↗</button></a><p>รักนะคะคุณแฟน ♡</p><button class="secondary" onclick="go(1)">อ่านจดหมายอีกครั้ง</button></div></section>
+</main>
+<script>
+function go(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('p'+n).classList.add('active');window.scrollTo(0,0)}
+function unlock(){if(document.getElementById('pin').value==='100868'){document.getElementById('nav').style.display='flex';go(1)}else{document.getElementById('error').textContent='รหัสยังไม่ถูกน้า ลองใหม่อีกครั้ง 💗'}}
+document.getElementById('pin').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+function openLetter(){document.getElementById('env').classList.add('open');document.getElementById('letter').classList.add('show')}
+function updateCounter(){const start=new Date(2025,7,10);const now=new Date();let diff=Math.max(0,now-start);let days=Math.floor(diff/86400000),years=Math.floor(days/365.2425),months=Math.floor((days-years*365.2425)/30.4369),rem=Math.floor(days-years*365.2425-months*30.4369);document.getElementById('counter').innerHTML=`<div class="unit"><b>${years}</b>ปี</div><div class="unit"><b>${months}</b>เดือน</div><div class="unit"><b>${rem}</b>วัน</div><div class="unit"><b>${Math.floor((diff%86400000)/3600000)}</b>ชั่วโมง</div>`}
+updateCounter();setInterval(updateCounter,60000);
+function answer(btn,correct){const group=btn.parentElement;group.querySelectorAll('button').forEach(b=>b.disabled=true);btn.classList.add(correct?'correct':'wrong');const fb=group.nextElementSibling;fb.textContent=correct?'เก่งที่สุดเลยยย 💖':'แงง ยังไม่ใช่น้า ลองทบทวนกันอีกที ♡';fb.style.color=correct?'#d66f9a':'#b58a9d'}
+function shower(){const box=document.getElementById('hearts');for(let i=0;i<65;i++){const h=document.createElement('span');h.className='heart';h.textContent=['💗','💕','💖','💘','❤️'][Math.floor(Math.random()*5)];h.style.left=Math.random()*100+'%';h.style.animationDelay=Math.random()*1.5+'s';h.style.fontSize=(18+Math.random()*28)+'px';box.appendChild(h);setTimeout(()=>h.remove(),5500)}document.getElementById('loveText').textContent='รับความรักไปอีกล้านดวงเลยยยย 💗'}
+</script></body></html>
